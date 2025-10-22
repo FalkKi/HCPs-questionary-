@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Опрос по сартанам</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Опрос врачей Телсартан</h2>
+
+      <!-- Выбор медпреда -->
+      <div class="top-buttons">
+        <label for="repSelect">Ответственный:</label>
+        <select id="repSelect"></select>
+        <button id="addRepBtn">Добавить нового</button>
+      </div>
+
+      <!-- Основные кнопки -->
+      <div class="top-buttons">
+        <button class="stats-btn" id="showStatsBtn">
+          Показать статистику по региону
+        </button>
+        <button class="cards-btn" id="cardsBtn">Карточки врачей</button>
+        <button class="stats-btn" id="globalStatsBtn">
+          Глобальная статистика
+        </button>
+        <button class="stats-btn" id="quadrantBtn">
+          Распределение по квадрантам
+        </button>
+        <button class="stats-btn" id="targetingBtn">Таргетирование</button>
+      </div>
+
+      <form id="myForm">
+        <label
+          >ФИО врача:<input
+            type="text"
+            name="fio"
+            placeholder="Введите ФИО"
+            required
+        /></label>
+        <label
+          >Специальность:<input
+            type="text"
+            name="specialty"
+            placeholder="Введите специальность"
+            required
+        /></label>
+
+        <!-- Вопросы 1–11 -->
+        <p>
+          <strong
+            >1. Какую молекулу сартана чаще всего выбираете для пациентов с
+            нестабильным АД?</strong
+          >
+        </p>
+        <label
+          ><input type="checkbox" name="sartan" value="Валсартан" />
+          Валсартан</label
+        >
+        <label
+          ><input type="checkbox" name="sartan" value="Телмисартан" />
+          Телмисартан</label
+        >
+        <label
+          ><input type="checkbox" name="sartan" value="Кандесартан" />
+          Кандесартан</label
+        >
+        <label
+          ><input type="checkbox" name="sartan" value="Лозартан" />
+          Лозартан</label
+        >
+        <label
+          ><input type="checkbox" name="sartan" value="Олмесартан" />
+          Олмесартан</label
+        >
+        <label
+          ><input type="checkbox" name="sartan" value="Азилсартан" />
+          Азилсартан</label
+        >
+        <label
+          ><input type="checkbox" name="sartan" value="Ирбесартан" />
+          Ирбесартан</label
+        >
+
+        <p>
+          <strong
+            >2. Какое свойство препарата, помимо снижения АД, наиболее важно для
+            Вас?</strong
+          >
+        </p>
+        <label
+          ><input
+            type="checkbox"
+            name="property"
+            value="Метаболический эффект"
+          />
+          Метаболический эффект</label
+        >
+        <label
+          ><input type="checkbox" name="property" value="Защита почек" /> Защита
+          почек</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="property"
+            value="Длительность действия"
+          />
+          Длительность действия</label
+        >
+        <label
+          ><input type="checkbox" name="property" value="Цена" /> Цена</label
+        >
+        <label
+          ><input type="checkbox" name="property" value="Безопасность" />
+          Безопасность</label
+        >
+        <label
+          ><input type="checkbox" name="property" value="Наличие в аптеках" />
+          Наличие в аптеках</label
+        >
+        <label
+          ><input type="checkbox" name="property" value="Наличие комбинаций" />
+          Наличие комбинаций</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="property"
+            value="Наличие делительной риски"
+          />
+          Наличие делительной риски</label
+        >
+
+        <p>
+          <strong
+            >3. С какого сартана приходится переводить пациента чаще
+            всего?</strong
+          >
+        </p>
+        <label
+          ><input type="checkbox" name="switchSartan" value="Кандесартан" />
+          Кандесартан</label
+        >
+        <label
+          ><input type="checkbox" name="switchSartan" value="Лозартан" />
+          Лозартан</label
+        >
+        <label
+          ><input type="checkbox" name="switchSartan" value="Валсартан" />
+          Валсартан</label
+        >
+        <label
+          ><input type="checkbox" name="switchSartan" value="Телмисартан" />
+          Телмисартан</label
+        >
+
+        <p><strong>4. Кому Вы назначаете Телмисартан?</strong></p>
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanFor"
+            value="Препарат резерва"
+          />
+          Препарат резерва</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanFor"
+            value="Высокие цифры АД"
+          />
+          Высокие цифры АД</label
+        >
+        <label
+          ><input type="checkbox" name="telmisartanFor" value="Мужчина 40+" />
+          Мужчина 40+</label
+        >
+        <label
+          ><input type="checkbox" name="telmisartanFor" value="Женщина 40+" />
+          Женщина 40+</label
+        >
+        <label
+          ><input type="checkbox" name="telmisartanFor" value="Пациенты с СД" />
+          Пациенты с СД</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanFor"
+            value="Пациенты на статинах"
+          />
+          Пациенты на статинах</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanFor"
+            value="Не высокие цифры АД"
+          />
+          Не высокие цифры АД</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanFor"
+            value="как старт терапии"
+          />
+          как старт терапии</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanFor"
+            value="пациенты с нарушениями функции почек"
+          />
+          пациенты с нарушениями функции почек</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanFor"
+            value="пациенты с метаболическим синдромом"
+          />
+          пациенты с метаболическим синдромом</label
+        >
+
+        <p>
+          <strong
+            >5. Что останавливает вас назначать Телмисартан остальным?</strong
+          >
+        </p>
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanStop"
+            value="Считаю его препаратом резерва"
+          />
+          Считаю его препаратом резерва</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanStop"
+            value="Слишком сильно сбивает давление"
+          />
+          Слишком сильно сбивает давление</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanStop"
+            value="Нет/Мало опыта назначений"
+          />
+          Нет/Мало опыта назначений</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanStop"
+            value="Не держит высокое АД"
+          />
+          Не держит высокое АД</label
+        >
+
+        <p><strong>6. Какой Телмисартан назначаете по МНН, ТН?</strong></p>
+        <label
+          ><input type="checkbox" name="telmisartanBrand" value="по МНН" /> по
+          МНН</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanBrand"
+            value="Телмисартан РБ/РФ"
+          />
+          Телмисартан РБ/РФ</label
+        >
+        <label
+          ><input type="checkbox" name="telmisartanBrand" value="Телсартан" />
+          Телсартан</label
+        >
+        <label
+          ><input type="checkbox" name="telmisartanBrand" value="Телмиста" />
+          Телмиста</label
+        >
+
+        <p>
+          <strong>7. Почему выбираете именно этот бренд Телмисартана?</strong>
+        </p>
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanWhy"
+            value="Не могу запомнить ТН"
+          />
+          Не могу запомнить ТН</label
+        >
+        <label
+          ><input type="checkbox" name="telmisartanWhy" value="цена" />
+          Цена</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanWhy"
+            value="Боюсь коррупционных скандалов"
+          />
+          Боюсь коррупционных скандалов</label
+        >
+        <label
+          ><input type="checkbox" name="telmisartanWhy" value="качество" />
+          Качество</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            name="telmisartanWhy"
+            value="более удобные промо"
+          />
+          Более удобные промо</label
+        >
+
+        <p><strong>8. Сколько у вас первичных пациентов в месяц?</strong></p>
+        <input type="number" name="patientsPerMonth" min="0" required />
+
+        <p>
+          <strong>9. Скольким пациентам в месяц нужна коррекция АГТ?</strong>
+        </p>
+        <input type="number" name="agtCorrection" min="0" required />
+
+        <p>
+          <strong>10. Скольким из этих пациентов назначаете Телсартан?</strong>
+        </p>
+        <input type="number" name="telmisartanCount" min="0" required />
+
+        <p>
+          <strong
+            >11. У скольких пациентов в месяц возникает необходимость перевода с
+            иАПФ ввиду побочных эффектов?</strong
+          >
+        </p>
+        <input type="number" name="sideEffectSwitch" min="0" required />
+
+        <button type="submit" disabled>Сохранить</button>
+        <p id="warning" class="warning">
+          ⚠️ Чтобы сохранить, ответьте на все вопросы анкеты.
+        </p>
+      </form>
+
+      <!-- Модалки -->
+      <div id="statsModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Статистика анкет</h2>
+          <p id="statsInfo">Загрузка...</p>
+          <div id="chartsContainer"></div>
+        </div>
+      </div>
+
+      <div class="loader-wrapper" style="display: none">
+        <div class="loader"></div>
+      </div>
+
+      <div id="cardsModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Карточки врачей</h2>
+          <div id="cardsContainer"></div>
+        </div>
+      </div>
+
+      <div id="cardDetailModal" class="modal">
+        <div class="modal-content" id="cardDetailContent">
+          <span class="close">&times;</span>
+          <div id="cardDetailContainer"></div>
+        </div>
+      </div>
+
+      <div id="globalStatsModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Глобальная статистика</h2>
+          <p id="globalStatsInfo">Загрузка...</p>
+          <div id="globalChartsContainer"></div>
+        </div>
+      </div>
+      <div id="quadrantModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Распределение врачей по квадрантам</h2>
+          <div id="quadrantContainer">Загрузка...</div>
+        </div>
+      </div>
+      <div id="targetingModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Таргетирование врачей</h2>
+          <ul id="targetingContainer"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="base.js"></script>
+  </body>
+</html>
